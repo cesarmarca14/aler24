@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CellGuard — Seguridad antirroboo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+    <div class="notch"></div>
+
+    <!-- ============ CONFIGURACIÓN INICIAL ============ -->
+    <div id="setupScreen">
+        <div class="title">🛡️ ALERS H24</div>
+        <div class="subtitle">Configura tu protección antirrobo</div>
+
+        <div class="field">
+            <label>PIN real (para ti)</label>
+            <input type="password" id="setupPinReal" maxlength="4" inputmode="numeric" placeholder="••••">
+        </div>
+        <div class="field">
+            <label>PIN señuelo (opcional)</label>
+            <input type="password" id="setupPinDecoy" maxlength="4" inputmode="numeric" placeholder="••••">
+            <small>Si alguien te obliga a desbloquear el celular, ingresa este PIN: mostrará una pantalla vacía sin tus apps reales, en vez de bloquear el acceso de forma evidente.</small>
+        </div>
+        <div class="field">
+            <label>Apps a proteger (se ocultan tras intentos fallidos)</label>
+            <div id="appPicker"></div>
+        </div>
+        <button class="btn" onclick="finalizarSetup()">Activar protección</button>
+    </div>
+
+    <!-- ============ BLOQUEO ============ -->
+    <div id="lockScreen">
+        <div class="shield">🛡️</div>
+        <div class="clock" id="clockLock">--:--</div>
+        <div class="datestr" id="dateLock"></div>
+        <div class="dots" id="pinDots"></div>
+        <div class="keypad" id="keypad"></div>
+        <div class="attemptsWarning" id="attemptsWarning"></div>
+    </div>
+
+    <!-- ============ HOME REAL ============ -->
+    <div id="homeScreen">
+        <div class="topbtns">
+            <button class="smallbtn" onclick="verLog()">Registro</button>
+            <button class="smallbtn" onclick="bloquear()">Bloquear</button>
+        </div>
+        <div class="homeHeader">
+            <div class="clock" id="clockHome">--:--</div>
+        </div>
+        <div class="banner" id="statusBanner">✅ Sin intentos sospechosos</div>
+        <div class="grid-apps" id="appGrid"></div>
+    </div>
+
+    <!-- ============ MODO SEÑUELO ============ -->
+    <div id="decoyScreen">
+        <div class="topbtns"><button class="smallbtn" onclick="bloquear()">Bloquear</button></div>
+        <div class="homeHeader"><div class="clock" id="clockDecoy">--:--</div></div>
+        <div class="grid-apps" id="decoyGrid"></div>
+    </div>
+
+    <!-- ============ LOG DE SEGURIDAD ============ -->
+    <div id="logPanel">
+        <div class="topbtns"><button class="smallbtn" onclick="cerrarLog()">Cerrar</button></div>
+        <div class="title" style="margin-bottom:16px;">Registro de seguridad</div>
+        <div id="logList"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
